@@ -1,0 +1,42 @@
+{
+  "name": "jubagif3",
+  "version": "1.0.0",
+  "description": "JubaGif3 - YouTube Downloader + Video to GIF Converter with HQ output",
+  "author": "Juba <hello@jojojubah.com>",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"**/*.{js,json,md}\"",
+    "format:check": "prettier --check \"**/*.{js,json,md}\"",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win --x64",
+    "build:mac": "electron-builder --mac --arm64",
+    "build:mac-intel": "electron-builder --mac --x64",
+    "build:mac-universal": "electron-builder --mac --universal",
+    "build:all": "electron-builder --win --mac",
+    "release:mac": "node setup-binaries.js --force && npm run test:run && electron-builder --mac --universal --publish never",
+    "release:win": "node setup-binaries.js --force && npm run test:run && electron-builder --win --x64 --publish never",
+    "setup-binaries": "node setup-binaries.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@vitest/coverage-v8": "^2.1.9",
+    "electron": "^31.0.0",
+    "electron-builder": "^25.1.8",
+    "electron-packager": "^17.1.2",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "happy-dom": "^15.11.7",
+    "prettier": "^3.4.2",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "yt-dlp-wrap": "^2.3.12"
+  }
+}
